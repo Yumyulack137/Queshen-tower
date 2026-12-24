@@ -1640,6 +1640,625 @@
       .radar-chip { font-size: 9.5px; padding: 1px 7px; }
     }
 
+
+    /* =====================================================================
+       16. 全机型移动端自适应重构 + 牌桌清晰动漫角色半身立绘框 (v14 Mobile Pro)
+       ===================================================================== */
+    :root {
+      --safe-t: env(safe-area-inset-top, 0px);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+      --safe-l: env(safe-area-inset-left, 0px);
+      --safe-r: env(safe-area-inset-right, 0px);
+      --dock-float-bottom: 132px;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      touch-action: manipulation;
+      overscroll-behavior: none;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* 1. 锁死全局所有动漫立绘容器与人脸黄金焦距，杜绝拉伸/截断/跑版 */
+    .portrait-frame,
+    .story-portrait,
+    .cutin-char,
+    .heroine-card,
+    .heroine-thumb,
+    #player-bust-card,
+    #player-bust-img-wrap,
+    .bust-peek-art {
+      overflow: hidden !important;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .portrait-frame {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+    .portrait-frame img,
+    .story-portrait img,
+    .cutin-char img,
+    .heroine-thumb img,
+    #player-bust-img,
+    .bust-peek-art img {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      object-fit: cover !important;
+      object-position: 50% 16% !important;
+      display: block !important;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .heroine-card img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: 50% 14% !important;
+    }
+    /* 选角卡片立绘升级为 3:4 清晰半身框 */
+    .arch-card .portrait-frame {
+      width: 58px !important;
+      height: 76px !important;
+      border-radius: 12px !important;
+    }
+    .story-portrait {
+      width: 56px !important;
+      height: 74px !important;
+      border-radius: 13px !important;
+      padding: 0 !important;
+    }
+
+    /* 2. 隐藏横向滑动条 & 全屏安全区 */
+    #top-hud, #top-hud > div, #rogue-bar, #rogue-bar > div,
+    #boss-law-bar, #dock-top-bar, .dock-top-row2, #melds-0, .heroine-dock {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    #top-hud::-webkit-scrollbar, #top-hud > div::-webkit-scrollbar,
+    #rogue-bar::-webkit-scrollbar, #rogue-bar > div::-webkit-scrollbar,
+    #boss-law-bar::-webkit-scrollbar, #dock-top-bar::-webkit-scrollbar,
+    .dock-top-row2::-webkit-scrollbar, #melds-0::-webkit-scrollbar,
+    .heroine-dock::-webkit-scrollbar {
+      display: none;
+    }
+
+    #view-title {
+      position: fixed;
+      inset: 0;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      padding: calc(10px + var(--safe-t)) calc(14px + var(--safe-r)) calc(14px + var(--safe-b)) calc(14px + var(--safe-l)) !important;
+    }
+    #view-lobby, #view-map {
+      padding-top: var(--safe-t);
+      padding-bottom: var(--safe-b);
+      padding-left: var(--safe-l);
+      padding-right: var(--safe-r);
+    }
+    #view-table {
+      width: 100% !important;
+      height: 100dvh !important;
+      padding-top: var(--safe-t);
+      padding-left: var(--safe-l);
+      padding-right: var(--safe-r);
+    }
+
+    /* 封面看板娘比例锁定，避免在矮屏/宽屏拉变形 */
+    .heroine-card {
+      width: min(100%, 380px, calc(min(60dvh, 500px) * 0.75)) !important;
+      height: auto !important;
+      aspect-ratio: 3 / 4 !important;
+      max-height: none !important;
+    }
+
+    /* 3. 特异魔改牌型雷达改为正常文档流，绝不压挡对家座位与首领法则条 */
+    #special-radar {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      transform: none !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 2px 8px;
+      flex-shrink: 0;
+    }
+
+    /* 4. 牌桌专属：清晰动漫角色半身立绘框 (#player-bust-card) + 底部网格坞 */
+    #bottom-dock {
+      flex-shrink: 0;
+      display: grid !important;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        "bust topbar"
+        "bust main";
+      align-items: end;
+      column-gap: 10px;
+      row-gap: 4px;
+      padding: 4px 10px calc(7px + var(--safe-b));
+      z-index: 20;
+    }
+
+    #player-bust-card {
+      grid-area: bust;
+      width: 104px;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      border: 1.8px solid rgba(253, 224, 71, 0.78);
+      background: linear-gradient(180deg, rgba(14, 42, 28, 0.96), rgba(5, 16, 11, 0.98));
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.58), inset 0 0 0 1px rgba(254, 249, 195, 0.18);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      align-self: end;
+    }
+    #player-bust-card:active {
+      transform: scale(0.97);
+    }
+    #player-bust-card.bust-active {
+      border-color: #fde047;
+      box-shadow: 0 0 0 1px #fde047, 0 0 18px rgba(245, 197, 66, 0.45), 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
+    #player-bust-card.bust-hot {
+      border-color: #fb7185;
+      box-shadow: 0 0 0 1.5px #fde047, 0 0 22px rgba(244, 63, 94, 0.68), 0 8px 22px rgba(0, 0, 0, 0.6);
+    }
+    #player-bust-img-wrap {
+      width: 100%;
+      height: 100%;
+    }
+    .bust-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 18px 6px 4px;
+      background: linear-gradient(180deg, transparent 0%, rgba(4, 15, 10, 0.78) 48%, rgba(2, 9, 6, 0.96) 100%);
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .bust-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .bust-wind-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 3px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #fde047, #d97706);
+      color: #1c1408;
+      font-size: 9.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .bust-name-txt {
+      font-size: 11px;
+      font-weight: 900;
+      color: #fef9c3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 3px #000;
+    }
+    .bust-style-txt {
+      font-size: 9px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.92;
+    }
+    .bust-zoom-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: rgba(5, 18, 12, 0.72);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      color: #fde68a;
+      font-size: 9.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .bust-turn-dot {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      padding: 1px 5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+      border: 1px solid #fef08a;
+      color: #fffbeb;
+      font-size: 8.5px;
+      font-weight: 900;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+    .bust-mp-pill {
+      display: none;
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      padding: 1px 5px;
+      border-radius: 99px;
+      background: rgba(8, 28, 44, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.75);
+      color: #7dd3fc;
+      font-size: 8.5px;
+      font-weight: 900;
+      pointer-events: none;
+    }
+
+    #dock-top-bar {
+      grid-area: topbar;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+    .dock-top-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .dock-top-row2 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow-x: auto;
+    }
+    /* 有了清晰的半身立绘框后，隐藏状态胶囊里重复的小圆头像 */
+    #seat-card-0 #player-avatar-0 {
+      display: none !important;
+    }
+    #dock-main {
+      grid-area: main;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    /* 5. 所有底部浮层统一绑定 --dock-float-bottom（由 JS 实时测量手牌坞高度，永不遮挡立绘与手牌） */
+    #action-bar {
+      bottom: var(--dock-float-bottom) !important;
+      max-width: 96vw;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    #tile-inspect-bar {
+      bottom: calc(var(--dock-float-bottom) + 42px) !important;
+      max-width: 94vw !important;
+    }
+    #ting-panel {
+      bottom: calc(var(--dock-float-bottom) + 44px) !important;
+      max-width: 95vw !important;
+    }
+    #mulligan-bar,
+    #double-draw-bar,
+    #chi-picker,
+    #skill-action-bar,
+    #mp-menu {
+      bottom: calc(var(--dock-float-bottom) + 4px) !important;
+      max-width: 94vw !important;
+    }
+
+    /* 6. 必杀 Cut-In 升级为 3:4 清晰半身立绘 */
+    .cutin-char {
+      width: 92px !important;
+      height: 118px !important;
+      border-radius: 14px !important;
+    }
+
+    /* 7. 高清立绘鉴赏弹窗 (#modal-bust-peek) */
+    .bust-peek-card {
+      width: min(92vw, 390px);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(253, 224, 71, 0.78);
+      background: linear-gradient(175deg, rgba(11, 34, 23, 0.98), rgba(5, 14, 10, 0.99));
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 36px rgba(245, 197, 66, 0.28);
+      display: flex;
+      flex-direction: column;
+    }
+    .bust-peek-art {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 58dvh;
+      background: #06170f;
+    }
+    .bust-peek-info {
+      padding: 12px 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* =====================================================================
+       手机竖屏全机型适配 (iPhone 15/16 / Pro Max / 安卓全面屏 / 折叠屏)
+       ===================================================================== */
+    @media (max-width: 768px) and (orientation: portrait) {
+      :root {
+        --tile-w: clamp(35px, calc((100vw - 24px) / 7.75), 46px);
+        --tile-h: calc(var(--tile-w) * 1.35);
+        --discard-w: clamp(18px, 5vw, 22px);
+        --discard-h: calc(var(--discard-w) * 1.35);
+        --meld-w: clamp(17px, 4.5vw, 21px);
+        --meld-h: calc(var(--meld-w) * 1.35);
+      }
+
+      /* 封面与准备页竖屏 */
+      .title-stage { grid-template-columns: 1fr !important; gap: 12px !important; padding: 4px 0 !important; }
+      .title-left { align-items: center !important; text-align: center !important; gap: 9px !important; }
+      .title-crest-v13 { width: 50px !important; height: 50px !important; font-size: 28px !important; border-radius: 14px !important; }
+      .title-main-h1 { font-size: clamp(28px, 8.5vw, 38px) !important; }
+      .title-menu-v13 { max-width: 100% !important; gap: 7px !important; }
+      .heroine-card {
+        width: min(74vw, 268px, calc(42dvh * 0.75)) !important;
+        border-radius: 18px !important;
+      }
+      .heroine-overlay { padding: 26px 12px 10px !important; gap: 4px !important; }
+      #title-heroine-name { font-size: 16px !important; }
+      .heroine-quote { font-size: 11px !important; padding: 4px 8px !important; }
+      .heroine-thumb { width: 38px !important; height: 38px !important; border-radius: 9px !important; }
+
+      /* 顶部 HUD、护盾进度条与首领法则严格压缩为单行可滑，把空间还给牌桌 */
+      #top-hud {
+        height: 36px !important;
+        padding: 0 6px !important;
+        gap: 4px !important;
+      }
+      #top-hud > div:last-child {
+        overflow-x: auto;
+        max-width: 62vw;
+        padding: 1px 0;
+      }
+      #top-hud button {
+        padding: 4px 7px !important;
+        min-height: 28px;
+        flex-shrink: 0;
+      }
+
+      #rogue-bar {
+        flex-wrap: nowrap !important;
+        padding: 3px 6px !important;
+        gap: 6px !important;
+      }
+      #rogue-bar > div:first-child { min-width: 116px !important; flex: 1 !important; }
+      #rogue-bar > div:last-child { max-width: 48vw; overflow-x: auto; flex-wrap: nowrap; }
+
+      #boss-law-bar {
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
+        padding: 2.5px 8px !important;
+        font-size: 10px !important;
+        white-space: nowrap;
+      }
+      #boss-law-content {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+      #clear-banner {
+        padding: 3px 8px !important;
+        gap: 6px !important;
+        font-size: 10.5px !important;
+        flex-wrap: wrap;
+      }
+
+      /* 牌桌三列收窄侧边，释放中央牌河宽度 */
+      #top-opp-row { padding: 2px 6px 1px !important; }
+      #playfield {
+        grid-template-columns: 44px 1fr 44px !important;
+        gap: 3px !important;
+        padding: 2px 4px !important;
+      }
+      .side-col .glass {
+        padding: 3px 2px !important;
+        font-size: 9.5px !important;
+        border-radius: 8px !important;
+      }
+      #arena { padding: 3px 4px !important; border-radius: 10px !important; }
+      #arena-mid { gap: 3px !important; }
+      #arena-mid > .glass { min-width: 66px !important; padding: 4px 6px !important; border-radius: 9px !important; }
+      #turn-txt { font-size: 10px !important; }
+      #turn-sub, #round-wind-pill { font-size: 9px !important; }
+      #discards-2, #discards-0 { min-height: 24px !important; padding-top: 2px !important; gap: 1.5px !important; }
+      #discards-1, #discards-3 { gap: 1.5px !important; max-height: 100%; overflow-y: auto; }
+
+      /* 底部坞：上排「左清晰半身立绘框 + 右两行操作/灵符/副露」，下排「全宽双行手牌」 */
+      #bottom-dock {
+        grid-template-columns: auto minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        grid-template-areas:
+          "bust topbar"
+          "main main" !important;
+        align-items: stretch !important;
+        column-gap: 7px !important;
+        row-gap: 4px !important;
+        padding: 3px 5px calc(6px + var(--safe-b)) !important;
+      }
+      #player-bust-card {
+        width: clamp(64px, 18vw, 78px) !important;
+        aspect-ratio: 3 / 4 !important;
+        border-radius: 12px !important;
+        align-self: center;
+      }
+      .bust-caption { padding: 14px 4px 3px !important; }
+      .bust-wind-pill { min-width: 14px; height: 14px; font-size: 8.5px; }
+      .bust-name-txt { font-size: 9.5px !important; }
+      .bust-style-txt { display: none !important; }
+      .bust-zoom-badge { width: 16px; height: 16px; font-size: 8.5px; top: 3px; right: 3px; }
+      .bust-turn-dot { font-size: 8px; padding: 0.5px 4px; top: 3px; left: 3px; }
+
+      #dock-top-bar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: space-between !important;
+        gap: 4px !important;
+        padding: 1px 0;
+      }
+      .dock-top-row1 {
+        flex: none !important;
+        gap: 4px !important;
+      }
+      #seat-card-0 {
+        padding: 2px 7px !important;
+        font-size: 10px !important;
+        gap: 4px !important;
+        max-width: 44vw;
+        overflow: hidden;
+      }
+      #dock-top-actions { gap: 4px !important; }
+      #dock-top-actions button {
+        min-height: 29px !important;
+        padding: 4px 8px !important;
+        font-size: 10.5px !important;
+      }
+      .dock-top-row2 {
+        gap: 4px !important;
+        align-items: center !important;
+        min-height: 28px;
+      }
+      .charm-slot { padding: 3px 6px !important; font-size: 10px !important; }
+
+      #hand-0 { padding-top: 6px !important; gap: 5px !important; }
+      .hand-row { gap: 2px !important; }
+      .mj-tile.drawn-gap { margin-left: 5px !important; }
+      .mj-tile.selected { transform: translateY(-9px) !important; }
+      .btn-act { padding: 7px 14px !important; font-size: 13px !important; min-height: 36px; }
+
+      /* 动漫必杀 Cut-In 竖屏 3:4 半身框 */
+      #anime-cutin {
+        top: 39% !important;
+        height: 100px !important;
+        gap: 12px !important;
+        padding: 0 12px !important;
+      }
+      .cutin-char {
+        width: 64px !important;
+        height: 84px !important;
+        border-radius: 11px !important;
+      }
+      .cutin-title { font-size: clamp(18px, 5.6vw, 24px) !important; }
+      .cutin-quote { font-size: 11px !important; }
+
+      /* 窄屏弹窗与关卡横幅防溢出 */
+      #si-name { font-size: clamp(22px, 6.5vw, 30px) !important; }
+      .modal-box { max-height: calc(92dvh - var(--safe-t) - var(--safe-b)) !important; }
+      .sb-num { font-size: clamp(17px, 5vw, 23px) !important; }
+      .tree-row { gap: 7px !important; }
+      .tree-node { min-width: 0 !important; padding: 8px 6px !important; }
+    }
+
+    /* 超小屏手机补充精细调优 (iPhone SE 375x667 / 老款安卓 360x640 / 折叠外屏 ≤355px) */
+    @media (max-width: 380px) and (orientation: portrait), (max-height: 690px) and (orientation: portrait) {
+      :root {
+        --tile-w: clamp(32px, calc((100vw - 22px) / 8.05), 40px);
+        --tile-h: calc(var(--tile-w) * 1.32);
+        --discard-w: 17px;
+        --discard-h: 23px;
+        --meld-w: 16px;
+        --meld-h: 22px;
+      }
+      #playfield { grid-template-columns: 38px 1fr 38px !important; }
+      #arena-mid > .glass { min-width: 58px !important; padding: 3px 4px !important; }
+      #player-bust-card { width: 56px !important; border-radius: 10px !important; }
+      #hand-0 { gap: 4px !important; padding-top: 5px !important; }
+    }
+
+    /* =====================================================================
+       手机横屏全机型适配 (挖孔屏安全区 + 左立绘/中单行手牌/右快捷栏)
+       ===================================================================== */
+    @media (max-height: 540px) and (orientation: landscape) {
+      :root {
+        --tile-w: clamp(25px, calc((100vw - 156px - var(--safe-l) - var(--safe-r)) / var(--hand-slots, 15.2)), 43px);
+        --tile-h: calc(var(--tile-w) * 1.34);
+        --discard-w: clamp(16px, 2.2vw, 20px);
+        --discard-h: calc(var(--discard-w) * 1.34);
+        --meld-w: 16px;
+        --meld-h: 22px;
+      }
+
+      /* 封面横屏左右分栏 */
+      .title-stage { grid-template-columns: 1fr 220px !important; gap: 16px !important; }
+      .heroine-card { width: min(208px, calc(68dvh * 0.75)) !important; }
+      .title-main-h1 { font-size: 30px !important; }
+
+      /* 顶部紧缩把高度留给牌河 */
+      #top-hud { height: 28px !important; padding: 0 6px !important; }
+      #rogue-bar { height: 22px !important; padding: 0 6px !important; }
+      #boss-law-bar {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        justify-content: flex-start !important;
+        padding: 1px 6px !important;
+      }
+      #top-opp-row { height: 22px !important; padding: 0 6px !important; }
+      #playfield { grid-template-columns: 82px 1fr 82px !important; gap: 4px !important; padding: 2px 6px !important; }
+
+      /* 底部坞：左 3:4 半身立绘 + 中手牌 + 右操作按钮 */
+      #bottom-dock {
+        grid-template-columns: auto minmax(0, 1fr) !important;
+        grid-template-rows: auto !important;
+        grid-template-areas: "bust main" !important;
+        align-items: end !important;
+        column-gap: 6px !important;
+        row-gap: 0 !important;
+        padding: 2px 6px calc(3px + var(--safe-b)) !important;
+      }
+      #dock-top-bar { display: none !important; }
+      #player-bust-card {
+        width: clamp(54px, 16.5dvh, 70px) !important;
+        aspect-ratio: 3 / 4 !important;
+        border-radius: 11px !important;
+      }
+      .bust-caption { padding: 12px 4px 2.5px !important; }
+      .bust-name-txt { font-size: 9px !important; }
+      .bust-style-txt { display: none !important; }
+      .bust-turn-dot { display: none !important; }
+      .bust-mp-pill { display: inline-flex !important; }
+      .bust-zoom-badge { width: 15px; height: 15px; font-size: 8px; top: 3px; right: 3px; }
+
+      #ls-left { width: 64px !important; }
+      #ls-left.no-melds { display: none !important; }
+      #ls-right { width: 64px !important; }
+
+      /* 横屏 Cut-In 3:4 半身框 */
+      #anime-cutin {
+        top: 42% !important;
+        height: 82px !important;
+        gap: 14px !important;
+        padding: 0 16px !important;
+      }
+      .cutin-char { width: 54px !important; height: 72px !important; border-radius: 10px !important; }
+      .cutin-title { font-size: 22px !important; }
+      .cutin-quote { font-size: 11px !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -2013,22 +2632,43 @@
       <div id="ench-sidebar-list" class="ench-list"></div>
     </aside>
 
-    <!-- Row 4: 底部手牌坞 -->
+    <!-- Row 4: 底部手牌坞（集成 3:4 清晰动漫角色半身立绘框） -->
     <div id="bottom-dock">
-      <div id="dock-top-bar">
-        <div id="seat-card-0" class="glass" style="padding:2px 10px 2px 4px;border-radius:999px;font-size:11px;display:flex;align-items:center;gap:6px;flex-shrink:0;">
-          <span id="player-avatar-0" class="portrait-frame sm" style="width:26px;height:26px;border-radius:50%;"></span>
-          <span id="wind-0" style="color:#fde68a;font-weight:800;">东</span>
-          <span id="name-0" style="font-weight:700;">雀圣</span>
-          <span id="riichi-0" class="hidden" style="background:#dc2626;color:#fff;padding:0 4px;border-radius:4px;font-size:9px;font-weight:800;">立直中</span>
-          <span id="fever-0" class="hidden" style="background:#f59e0b;color:#1c1408;padding:0 4px;border-radius:4px;font-size:9px;font-weight:900;">×1.8</span>
-          <span id="crit-0" class="hidden" style="background:#dc2626;color:#fef08a;padding:0 4px;border-radius:4px;font-size:9px;font-weight:900;">会心×1.6</span>
+      <!-- 动漫角色半身立绘框：点按可放大鉴赏高清立绘与被动详情 -->
+      <div id="player-bust-card" onclick="openBustPeek()" title="点击查看高清立绘与角色被动">
+        <div id="player-bust-img-wrap">
+          <img id="player-bust-img" src="./assets/chars/feather.jpg" alt="角色半身立绘" />
         </div>
-        <div id="melds-0" style="display:flex;gap:4px;overflow-x:auto;"></div>
-        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+        <span id="bust-turn-dot" class="bust-turn-dot hidden">出牌</span>
+        <span id="bust-mp-pill" class="bust-mp-pill">⚡<b id="bust-mp-val">0</b></span>
+        <span class="bust-zoom-badge">🔍</span>
+        <div class="bust-caption">
+          <div class="bust-row">
+            <span id="bust-wind" class="bust-wind-pill">东</span>
+            <span id="bust-name" class="bust-name-txt">赤羽雀圣</span>
+          </div>
+          <div id="bust-style-tag" class="bust-style-txt">港风盘龙御姐</div>
+        </div>
+      </div>
+
+      <div id="dock-top-bar">
+        <div class="dock-top-row1">
+          <div id="seat-card-0" class="glass" style="padding:2px 9px;border-radius:999px;font-size:11px;display:flex;align-items:center;gap:5px;flex-shrink:0;">
+            <span id="player-avatar-0" class="portrait-frame sm" style="width:24px;height:24px;border-radius:50%;"></span>
+            <span id="wind-0" style="color:#fde68a;font-weight:800;">东</span>
+            <span id="name-0" style="font-weight:700;">雀圣</span>
+            <span id="riichi-0" class="hidden" style="background:#dc2626;color:#fff;padding:0 4px;border-radius:4px;font-size:9px;font-weight:800;">立直中</span>
+            <span id="fever-0" class="hidden" style="background:#f59e0b;color:#1c1408;padding:0 4px;border-radius:4px;font-size:9px;font-weight:900;">×1.8</span>
+            <span id="crit-0" class="hidden" style="background:#dc2626;color:#fef08a;padding:0 4px;border-radius:4px;font-size:9px;font-weight:900;">会心×1.6</span>
+          </div>
+          <div id="dock-top-actions" style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+            <button id="btn-mp-top" onclick="toggleMpMenu()" class="btn-ghost" style="padding:4px 9px;font-size:11px;color:#7dd3fc;border-color:rgba(56,189,248,0.45);">⚡秘术 <b id="mp-val-top">0</b></button>
+            <button onclick="manualSortHand()" class="btn-gold" style="padding:4px 10px;font-size:11px;">理牌</button>
+          </div>
+        </div>
+        <div class="dock-top-row2">
           <div id="charm-tray" class="charm-tray"></div>
-          <button id="btn-mp-top" onclick="toggleMpMenu()" class="btn-ghost" style="padding:4px 9px;font-size:11px;color:#7dd3fc;border-color:rgba(56,189,248,0.45);">⚡秘术 <b id="mp-val-top">0</b></button>
-          <button onclick="manualSortHand()" class="btn-gold" style="padding:4px 10px;font-size:11px;">理牌</button>
+          <div id="melds-0" style="display:flex;gap:4px;overflow-x:auto;"></div>
         </div>
       </div>
 
@@ -2588,6 +3228,30 @@
       <div style="display:flex;justify-content:center;gap:10px;">
         <button id="btn-endless" onclick="enterEndless()" class="btn-gold hidden" style="padding:8px 18px;font-size:13px;">🔥 挑战无尽深渊</button>
         <button onclick="closeModal('modal-runover'); returnToLobby();" class="btn-ghost" style="padding:8px 18px;font-size:13px;">返回大厅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 W: 牌桌动漫角色高清半身立绘鉴赏卡 -->
+  <div id="modal-bust-peek" class="modal-mask hidden" onclick="closeModal('modal-bust-peek')" style="z-index:90;">
+    <div class="bust-peek-card" onclick="event.stopPropagation()">
+      <div class="bust-peek-art">
+        <img id="bust-peek-img" src="./assets/chars/feather.jpg" alt="角色高清立绘" />
+      </div>
+      <div class="bust-peek-info">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <span id="bust-peek-tag" style="font-size:10px;padding:2px 8px;border-radius:99px;background:rgba(245,197,66,0.24);border:1px solid #fde047;color:#fef08a;font-weight:900;">港风盘龙御姐</span>
+            <div id="bust-peek-title" class="serif" style="font-size:18px;font-weight:900;color:#fff;margin-top:3px;">🔥 赤羽雀圣</div>
+          </div>
+          <button onclick="closeModal('modal-bust-peek')" class="btn-ghost" style="padding:5px 11px;font-size:12px;">✕ 返回牌桌</button>
+        </div>
+        <div id="bust-peek-passive" class="arch-passive-box" style="font-size:11.5px;padding:6px 9px;"></div>
+        <div id="bust-peek-quote" class="heroine-quote" style="font-size:11.5px;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px;">
+          <span id="bust-peek-meta" style="font-size:10.5px;color:#94a3b8;"></span>
+          <button onclick="closeModal('modal-bust-peek');openBuildModal('all');" class="btn-gold" style="padding:5px 12px;font-size:11px;">⚡ 查看完整构筑</button>
+        </div>
       </div>
     </div>
   </div>
@@ -7207,7 +7871,13 @@
     }
 
     function isMobPortrait() { return window.innerWidth <= 768 && window.innerHeight > window.innerWidth; }
-    window.addEventListener('resize', () => { if (gameState.active) renderTable(); });
+    window.addEventListener('resize', () => { if (gameState.active) renderTable(); syncDockFloatOffset(); });
+    window.addEventListener('orientationchange', () => { setTimeout(() => { if (gameState.active) renderTable(); syncDockFloatOffset(); }, 180); });
+    if (typeof ResizeObserver !== 'undefined') {
+      const _dockObs = new ResizeObserver(() => syncDockFloatOffset());
+      const _dockEl = document.getElementById('bottom-dock');
+      if (_dockEl) _dockObs.observe(_dockEl);
+    }
 
     function getSelectedWildPartners() {
       const set = new Set();
@@ -7402,8 +8072,11 @@
       document.getElementById('clear-banner').classList.toggle('hidden', runState.floorScore < fc.target);
 
       const pa = document.getElementById('player-avatar-0'), ba = document.getElementById('boss-avatar-2');
-      if (pa) pa.innerHTML = renderCharPortraitSVG(runState.archId);
-      if (ba) ba.innerHTML = renderBossPortraitSVG(runState.floor);
+      const pSrcKey = runState.archId + '|' + (getCharPortraitSrc(runState.archId) || '').slice(0, 64);
+      if (pa && pa.dataset.artKey !== pSrcKey) { pa.dataset.artKey = pSrcKey; pa.innerHTML = renderCharPortraitSVG(runState.archId); }
+      const bSrcKey = runState.floor + '|' + ((typeof customArtMap !== 'undefined' && customArtMap['boss_' + runState.floor]) ? customArtMap['boss_' + runState.floor].slice(0, 64) : '');
+      if (ba && ba.dataset.artKey !== bSrcKey) { ba.dataset.artKey = bSrcKey; ba.innerHTML = renderBossPortraitSVG(runState.floor); }
+      updatePlayerBustUI();
       document.getElementById('hud-relics').innerHTML = runState.relics.map(id => {
         const r = RELICS.find(x => x.id === id);
         return `<button onclick="openBuildModal('relics')" style="padding:0;" title="${r.name}: ${r.desc}">${renderRelicDollSVG(r).replace('doll-frame', 'doll-frame mini')}</button>`;
@@ -7456,6 +8129,85 @@
       renderEnchSidebar();
       updateTileInspectBar();
       updateSpecialHandRadar();
+      syncDockFloatOffset();
+    }
+
+    function updatePlayerBustUI() {
+      if (!runState) return;
+      const card = document.getElementById('player-bust-card');
+      const imgWrap = document.getElementById('player-bust-img-wrap');
+      if (!card || !imgWrap) return;
+      const arch = ARCHETYPES.find(a => a.id === runState.archId) || ARCHETYPES[0];
+      const metaH = HEROINE_SHOWCASE[arch.id] || HEROINE_SHOWCASE.feather;
+      const src = getCharPortraitSrc(arch.id);
+      const artKey = arch.id + '|' + (src || '').slice(0, 80);
+      if (imgWrap.dataset.artKey !== artKey) {
+        imgWrap.dataset.artKey = artKey;
+        if (src) {
+          imgWrap.innerHTML = `<img id="player-bust-img" src="${src}" alt="${arch.name}" />`;
+        } else {
+          imgWrap.innerHTML = renderCharPortraitSVG(arch.id);
+        }
+      }
+      const p0 = gameState.players && gameState.players[0];
+      const bw = document.getElementById('bust-wind');
+      const bn = document.getElementById('bust-name');
+      const bs = document.getElementById('bust-style-tag');
+      const bm = document.getElementById('bust-mp-val');
+      const bd = document.getElementById('bust-turn-dot');
+      if (bw) bw.textContent = document.getElementById('wind-0')?.textContent || '东';
+      if (bn) bn.textContent = arch.name;
+      if (bs) bs.textContent = metaH.style || arch.tag;
+      if (bm) bm.textContent = String(gameState.mp || 0);
+      const isMyTurn = gameState.active && gameState.currentTurn === 0 && (gameState.phase === 'PLAYER_DISCARD' || gameState.phase === 'RIICHI_SEL');
+      const isHot = !!(gameState.feverActive || gameState.charmCritActive || (p0 && p0.riichi));
+      card.classList.toggle('bust-active', isMyTurn && !isHot);
+      card.classList.toggle('bust-hot', isHot);
+      if (bd) {
+        if (isHot) {
+          bd.textContent = gameState.feverActive ? '狂热' : (gameState.charmCritActive ? '会心' : '立直');
+          bd.classList.remove('hidden');
+        } else if (isMyTurn) {
+          bd.textContent = '出牌';
+          bd.classList.remove('hidden');
+        } else {
+          bd.classList.add('hidden');
+        }
+      }
+      const lsLeft = document.getElementById('ls-left');
+      if (lsLeft && p0) lsLeft.classList.toggle('no-melds', !p0.melds || p0.melds.length === 0);
+    }
+
+    function openBustPeek() {
+      if (!runState) return;
+      const arch = ARCHETYPES.find(a => a.id === runState.archId) || ARCHETYPES[0];
+      const metaH = HEROINE_SHOWCASE[arch.id] || HEROINE_SHOWCASE.feather;
+      const src = getCharPortraitSrc(arch.id);
+      const img = document.getElementById('bust-peek-img');
+      if (img && src) img.src = src;
+      const tag = document.getElementById('bust-peek-tag');
+      const title = document.getElementById('bust-peek-title');
+      const pass = document.getElementById('bust-peek-passive');
+      const quote = document.getElementById('bust-peek-quote');
+      const metaEl = document.getElementById('bust-peek-meta');
+      if (tag) tag.textContent = metaH.style || arch.tag;
+      if (title) title.textContent = metaH.title || `${arch.icon} ${arch.name}`;
+      if (pass) pass.innerHTML = `<b>专属被动 · ${arch.passiveName}：</b>${arch.passiveDesc}`;
+      if (quote) quote.textContent = CHAR_CUTIN_QUOTES[arch.id] || metaH.quote || '';
+      const syns = getActiveSynergies().filter(s => s.tier >= 2).map(s => `${s.icon}${s.name}(${s.count})`).join(' · ');
+      if (metaEl) metaEl.textContent = syns ? `已激活羁绊：${syns}` : `当前持有遗物 ${runState.relics.length} 件 · 连胡 ${runState.winStreak} 局`;
+      openModal('modal-bust-peek');
+    }
+
+    function syncDockFloatOffset() {
+      requestAnimationFrame(() => {
+        const dock = document.getElementById('bottom-dock');
+        if (!dock) return;
+        const h = Math.ceil(dock.getBoundingClientRect().height);
+        if (h > 40) {
+          document.documentElement.style.setProperty('--dock-float-bottom', `${h + 6}px`);
+        }
+      });
     }
 
     function renderTileSVG(tile) {
@@ -9218,7 +9970,7 @@
       if (!settings.showStory) { if (cb) cb(); return; }
       storyCallback = cb || null;
       document.getElementById('st-tag').textContent = tag || 'STORY';
-      const stP = document.getElementById('st-portrait'); if (icon && icon.startsWith('<svg')) { stP.innerHTML = icon; stP.style.padding = '0'; stP.style.overflow = 'hidden'; } else { stP.textContent = icon || '🀄'; }
+      const stP = document.getElementById('st-portrait'); if (icon && (icon.startsWith('<svg') || icon.startsWith('<img'))) { stP.innerHTML = icon; stP.style.padding = '0'; stP.style.overflow = 'hidden'; } else { stP.textContent = icon || '🀄'; }
       document.getElementById('st-title').textContent = title || '';
       document.getElementById('st-sub').textContent = sub || '';
       document.getElementById('st-body').innerHTML = `
