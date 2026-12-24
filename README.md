@@ -13,13 +13,3 @@
 - **深度肉鸽系统**：4 大篇章 12 层首领塔 + 无尽深渊、杀戮尖塔式营地分支树、28 件遗物与 5 大流派羁绊、9 种随身雀符、4 槽位独立多存档。
 - **🎨 动漫美术工坊 & 自定义 BGM**：支持在游戏内或直接替换 `assets/chars/` 与 `assets/bg/` 图片文件，也支持一键打包单文件 HTML。
 
-## 🚀 上传到 GitHub 并开启在线游玩 (GitHub Pages)
-1. 在 GitHub 新建一个公开仓库（例如 `queshen-tower`）。
-2. 将本文件夹内所有文件（含 `index.html`、`assets/`、`.nojekyll`、`.github/`、`README.md`）上传或 `git push` 到 `main` 分支。
-3. 打开仓库的 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**（或 **Deploy from a branch → main / root**）。
-4. 等待约 1 分钟，访问 `https://<你的GitHub用户名>.github.io/<仓库名>/` 即可在电脑和手机浏览器直接畅玩！
-
-## 🎨 自行更换立绘与背景
-直接覆盖替换以下文件即可生效（无需改一行代码）：
-- `assets/bg/title-bg.jpg`：游戏开始界面背景图（推荐 16:9 横图）
-- `assets/chars/*.jpg`：8 位角色立绘（`feather.jpg`, `riichi.jpg`, `kokushi.jpg`, `trickster.jpg`, `bloodgambler.jpg`, `foxspirit.jpg`, `frostcalc.jpg`, `timetraveler.jpg`）
